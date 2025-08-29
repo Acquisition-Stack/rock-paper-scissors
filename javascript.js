@@ -6,34 +6,61 @@
 */
 
 
-let humanChoice = getHumanChoice();
-let computerChoice = getComputerChoice();
-
 let humanScore = 0;
 let computerScore = 0;
 
+playGame();
+
+function playGame() {
+    for (let i = 0; i < 5; i++)
+    {
+        let humanChoice = getHumanChoice();
+        let computerChoice = getComputerChoice();
+        playRound(humanChoice, computerChoice);
+    }
+}
+
+
+
+
 function playRound(humanChoice, computerChoice) {
-    //human losing scenarios here.
-    if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowercase() === "paper") 
+    //human losing scenarios below
+    if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowerCase() === "paper") 
         {
         console.log("You lose! Paper beats Rock.")
         computerScore++;
     }
 
-    if(humanChoice.toLowerCase() === "scissors" && computerChoice.toLowercase() === "rock") 
+    if(humanChoice.toLowerCase() === "scissors" && computerChoice.toLowerCase() === "rock") 
         {
         console.log("You lose! Rock beats Scissors.")
         computerScore++;
     }
 
-    if(humanChoice.toLowerCase() === computerChoice.toLowercase()) 
+    //human winning scenarios below
+
+    if(humanChoice.toLowerCase() === "paper" && computerChoice.toLowerCase() === "rock") 
         {
-        console.log("This one's a draw computer also picked ")
+        console.log("You win! Rock beats Paper.")
+        humanScore++
+    }
+
+    if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowerCase() === "scissors") 
+        {
+        console.log("You win! Scissors beats Rock.")
+        humanScore++;
+    }
+
+    //Draw scenario below
+
+    if(humanChoice.toLowerCase() === computerChoice.toLowerCase()) 
+        {
+        console.log("This one's a draw computer also picked " + humanChoice)
         computerScore++;
+        humanScore++;
     }
 
 }
-
 
 function getComputerChoice() {
 
@@ -46,17 +73,16 @@ function getComputerChoice() {
     //Use this to find out random number generated: console.log(randomGenerated);
 
     if (randomGenerated == 0) {
-        console.log("rock");
+        return "rock";
     }
 
     else if (randomGenerated == 1) {
-        console.log("paper");
+        return "paper";
     }
 
     else {
-        console.log("scissors");
+        return "scissors";
     }
-
 }
 
 function getHumanChoice() {
