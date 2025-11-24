@@ -1,92 +1,97 @@
-//get input from user
+"use strict";
 
-/*
--- create a function named getComputerChoice.
-    -- This function will randomly generate "rock", "paper" or "scissors".
-*/
-
-
+//player score variables
 let humanScore = 0;
 let computerScore = 0;
 
-playGame();
+// DOM element selection
+// Select the div that says the outcome of each round
+const divContainer = document.querySelector("#div1");
 
-function playGame() {
-    for (let i = 0; i < 5; i++)
-    {
-        let humanChoice = getHumanChoice();
-        let computerChoice = getComputerChoice();
-        playRound(humanChoice, computerChoice);
-    }
+//current score DOM element selectors
+const humanScoreNum = document.querySelector("#human-score-num");
+const computerScoreNum = document.querySelector("#computer-score-num");
+
+// playGame();
+
+function findWinner() {
+  if (humanScore === 5) {
+    divContainer.textContent = `The human won! You scored ${humanScore} points and the computer scored ${computerScore} points 🎉`;
+  } else if (computerScore === 5) {
+    divContainer.textContent = `The computer won! It scored ${computerScore} points and you scored ${humanScore} points 🎉`;
+  } else {
+    return;
+  }
 }
 
+function scoreUpdate() {
+  humanScoreNum.textContent = `${humanScore}`;
+  computerScoreNum.textContent = `${computerScore}`;
+}
+//use scoreUpdate() function when a round is over.
 
+const rockButton = document.querySelector("#rock-button");
+rockButton.addEventListener("click", () => {
+  playRound("rock", getComputerChoice());
+  scoreUpdate();
+  findWinner();
+});
 
+const paperButton = document.querySelector("#paper-button");
+paperButton.addEventListener("click", () => {
+  playRound("paper", getComputerChoice());
+  scoreUpdate();
+  findWinner();
+});
+
+const scissorsButton = document.querySelector("#scissors-button");
+scissorsButton.addEventListener("click", () => {
+  playRound("scissors", getComputerChoice());
+  scoreUpdate();
+  findWinner();
+});
+
+const getComputerChoice = () => {
+  const randomNumber = Math.floor(Math.random() * 3);
+  if (randomNumber === 0) {
+    return "rock";
+  } else if (randomNumber === 1) {
+    return "paper";
+  } else {
+    return "scissors";
+  }
+};
 
 function playRound(humanChoice, computerChoice) {
-    //human losing scenarios below
-    if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowerCase() === "paper") 
-        {
-        console.log("You lose! Paper beats Rock.")
-        computerScore++;
-    }
+  // computer wins scenario
+  if (humanChoice === "rock" && computerChoice === "paper") {
+    //div on the dom will display results
+    divContainer.textContent = `You lose! Paper beats rock.`;
+    computerScore++;
+  } else if (humanChoice === "scissors" && computerChoice === "rock") {
+    divContainer.textContent = "You lose! Rock beats scissors";
+    computerScore++;
+  } else if (humanChoice === "paper" && computerChoice === "scissors") {
+    divContainer.textContent = "You lose! Scissors beats paper.";
+    computerScore++;
+  }
 
-    if(humanChoice.toLowerCase() === "scissors" && computerChoice.toLowerCase() === "rock") 
-        {
-        console.log("You lose! Rock beats Scissors.")
-        computerScore++;
-    }
+  //human winning scenarios below
 
-    //human winning scenarios below
+  if (humanChoice === "paper" && computerChoice === "rock") {
+    divContainer.textContent = "You win! Paper beats rock.";
+    humanScore++;
+  } else if (humanChoice === "rock" && computerChoice === "scissors") {
+    divContainer.textContent = "You win! Rock beats scissors";
+    humanScore++;
+  } else if (humanChoice === "scissors" && computerChoice === "paper") {
+    divContainer.textContent = "You win! scissors beats paper";
+    humanScore++;
+  }
 
-    if(humanChoice.toLowerCase() === "paper" && computerChoice.toLowerCase() === "rock") 
-        {
-        console.log("You win! Rock beats Paper.")
-        humanScore++
-    }
+  //Draw scenario below
 
-    if(humanChoice.toLowerCase() === "rock" && computerChoice.toLowerCase() === "scissors") 
-        {
-        console.log("You win! Scissors beats Rock.")
-        humanScore++;
-    }
-
-    //Draw scenario below
-
-    if(humanChoice.toLowerCase() === computerChoice.toLowerCase()) 
-        {
-        console.log("This one's a draw computer also picked " + humanChoice)
-        computerScore++;
-        humanScore++;
-    }
-
+  if (humanChoice === computerChoice) {
+    divContainer.textContent = `This one's a draw. Computer also picked ${humanChoice}`;
+  }
 }
-
-function getComputerChoice() {
-
-    function getRandomNumber(max) {
-        return Math.floor(Math.random() * max);
-    }
-
-    let randomGenerated = getRandomNumber(3);
-
-    //Use this to find out random number generated: console.log(randomGenerated);
-
-    if (randomGenerated == 0) {
-        return "rock";
-    }
-
-    else if (randomGenerated == 1) {
-        return "paper";
-    }
-
-    else {
-        return "scissors";
-    }
-}
-
-function getHumanChoice() {
-    return prompt("Enter rock, paper or scissors:");
-}
-
-//
